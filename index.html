@@ -10,70 +10,126 @@
       margin: 0;
       padding: 0;
     }
+    :root {
+      --bg: #0c0c0c;
+      --fg: #cccccc;
+      --cyan: #61d6d6;
+      --green: #16c60c;
+      --yellow: #f9f1a5;
+      --red: #e74856;
+      --blue: #3b78ff;
+      --purple: #b4009e;
+      --white: #f2f2f2;
+      --gray: #767676;
+    }
     html, body {
       height: 100%;
-      background-color: #0c0c0c;
-      color: #cccccc;
-      font-family: Consolas, "Lucida Console", "Courier New", monospace;
-      font-size: 15px;
-      line-height: 1.45;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: "Cascadia Code", "Cascadia Mono", Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 14.5px;
+      line-height: 1.5;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     .window {
       display: flex;
       flex-direction: column;
       height: 100vh;
       width: 100vw;
-      border: 1px solid #333333;
+      border: 1px solid #2d2d2d;
+      position: relative;
+    }
+    .window.crt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 3px;
+      pointer-events: none;
+      z-index: 20;
     }
     .titlebar {
-      height: 32px;
-      background-color: #1f1f1f;
+      height: 36px;
+      background-color: #181818;
       border-bottom: 1px solid #2d2d2d;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
+      padding: 0 12px 0 8px;
       user-select: none;
       font-family: "Segoe UI", Tahoma, sans-serif;
       font-size: 12px;
       color: #cccccc;
       flex-shrink: 0;
     }
-    .title-left {
+    .tab-strip {
+      display: flex;
+      align-items: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+    .active-tab {
+      background-color: var(--bg);
+      color: var(--white);
+      height: 29px;
+      padding: 0 14px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
       display: flex;
       align-items: center;
       gap: 8px;
+      border: 1px solid #2d2d2d;
+      border-bottom: none;
     }
     .cmd-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 14px;
+      width: 16px;
+      height: 12px;
       background: #0c0c0c;
-      border: 1px solid #888888;
-      border-top: 3px solid #cccccc;
+      border: 1px solid var(--cyan);
+      border-top: 3px solid var(--cyan);
+    }
+    .new-tab-btn {
+      color: #888888;
       font-family: Consolas, monospace;
-      font-size: 8px;
-      color: #cccccc;
+      font-size: 16px;
+      padding: 0 8px 4px 8px;
+      cursor: pointer;
+    }
+    .new-tab-btn:hover {
+      color: var(--white);
     }
     .title-buttons {
       display: flex;
-      gap: 18px;
-      font-family: Consolas, monospace;
-      font-size: 13px;
+      align-items: center;
+      height: 100%;
     }
-    .title-buttons a {
+    .win-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 100%;
       color: #cccccc;
       text-decoration: none;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .title-buttons a:hover {
+    .win-btn:hover {
+      background-color: #2d2d2d;
+      color: var(--white);
+    }
+    .win-btn.close:hover {
+      background-color: #c42b1c;
       color: #ffffff;
     }
     .terminal {
       flex: 1;
-      padding: 14px 18px;
+      padding: 16px 20px;
       overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-word;
@@ -83,48 +139,102 @@
       width: 10px;
     }
     .terminal::-webkit-scrollbar-track {
-      background: #0c0c0c;
+      background: var(--bg);
     }
     .terminal::-webkit-scrollbar-thumb {
-      background: #333333;
+      background: #2d2d2d;
+      border-radius: 4px;
+    }
+    .terminal::-webkit-scrollbar-thumb:hover {
+      background: #444444;
     }
     .prompt-line {
       display: flex;
       align-items: center;
       width: 100%;
+      margin-top: 2px;
     }
     .prompt-label {
       white-space: pre;
       flex-shrink: 0;
+      color: var(--green);
+      font-weight: bold;
     }
     .cmd-input {
       background: transparent;
       border: none;
       outline: none;
-      color: inherit;
+      color: var(--white);
       font-family: inherit;
       font-size: inherit;
       line-height: inherit;
       flex: 1;
-      caret-color: currentColor;
+      caret-color: var(--white);
     }
+    .statusbar {
+      height: 24px;
+      background-color: #141414;
+      border-top: 1px solid #242424;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 11.5px;
+      color: var(--gray);
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .status-group {
+      display: flex;
+      gap: 16px;
+    }
+    .c-cyan { color: var(--cyan); }
+    .c-green { color: var(--green); }
+    .c-yellow { color: var(--yellow); }
+    .c-red { color: var(--red); }
+    .c-blue { color: var(--blue); }
+    .c-purple { color: var(--purple); }
+    .c-white { color: var(--white); }
+    .c-gray { color: var(--gray); }
+    .bold { font-weight: bold; }
     a.term-link {
-      color: #4ec9b0;
+      color: var(--cyan);
       text-decoration: underline;
+    }
+    a.term-link:hover {
+      color: var(--yellow);
+    }
+    .cmd-chip {
+      color: var(--yellow);
+      cursor: pointer;
+    }
+    .cmd-chip:hover {
+      text-decoration: underline;
+    }
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: #000000;
     }
   </style>
 </head>
 <body>
-  <div class="window">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="window" id="win-frame">
     <div class="titlebar">
-      <div class="title-left">
-        <span class="cmd-icon">C:\</span>
-        <span id="win-title">Command Prompt - C:\Users\BO7MEDX</span>
+      <div class="tab-strip">
+        <div class="active-tab">
+          <span class="cmd-icon"></span>
+          <span id="win-title">Command Prompt - C:\Users\BO7MEDX</span>
+        </div>
+        <span class="new-tab-btn" id="btn-clear" title="Clear Terminal (Ctrl+L)">+</span>
       </div>
       <div class="title-buttons">
-        <span>&#9472;</span>
-        <span>&#9744;</span>
-        <a href="https://github.com/bo7med-x" title="Exit to GitHub">&#10005;</a>
+        <span class="win-btn" id="btn-crt" title="Toggle CRT Scanlines">&#9472;</span>
+        <span class="win-btn" id="btn-max" title="Toggle Fullscreen">&#9744;</span>
+        <a class="win-btn close" href="https://github.com/bo7med-x" title="Exit to GitHub">&#10005;</a>
       </div>
     </div>
     <div class="terminal" id="terminal">
@@ -132,6 +242,18 @@
       <div class="prompt-line" id="prompt-row">
         <span class="prompt-label" id="prompt-text">C:\Users\BO7MEDX&gt; </span>
         <input type="text" class="cmd-input" id="cmd-input" autocomplete="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+    <div class="statusbar">
+      <div class="status-group">
+        <span class="c-green" id="api-status">API: CONNECTING</span>
+        <span id="stat-repos">REPOS: --</span>
+        <span id="stat-stars">STARS: --</span>
+      </div>
+      <div class="status-group">
+        <span>UTF-8</span>
+        <span>CRLF</span>
+        <span>WIN10-CMD</span>
       </div>
     </div>
   </div>
@@ -143,6 +265,7 @@
     const promptEl = document.getElementById("prompt-text");
     const terminalEl = document.getElementById("terminal");
     const winTitleEl = document.getElementById("win-title");
+    const winFrame = document.getElementById("win-frame");
 
     let cwd = ["C:", "Users", "BO7MEDX"];
     let history = [];
@@ -150,11 +273,13 @@
     let userData = null;
     let reposData = [];
     let treeCache = {};
+    let matrixTimer = null;
 
     const COMMANDS = [
-      "help", "whoami", "ver", "systeminfo", "langstat",
-      "tasklist", "dir", "cd", "type", "start",
-      "netstat", "reg", "color", "echo", "cls", "exit"
+      "help", "winfetch", "neofetch", "whoami", "ver", "systeminfo",
+      "langstat", "tasklist", "dir", "tree", "cd", "type", "cat",
+      "findstr", "ping", "start", "netstat", "reg", "color",
+      "crt", "matrix", "history", "echo", "cls", "exit"
     ];
 
     const COLORS = {
@@ -174,20 +299,23 @@
       winTitleEl.textContent = "Command Prompt - " + p;
     }
 
-    function escapeHtml(str) {
-      return str
+    function esc(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
     }
 
-    function printLine(text = "", isHtml = false) {
+    function printHtml(html) {
       const div = document.createElement("div");
-      if (isHtml) {
-        div.innerHTML = text;
-      } else {
-        div.textContent = text;
-      }
+      div.innerHTML = html;
+      outputEl.appendChild(div);
+      terminalEl.scrollTop = terminalEl.scrollHeight;
+    }
+
+    function printText(text = "") {
+      const div = document.createElement("div");
+      div.textContent = text;
       outputEl.appendChild(div);
       terminalEl.scrollTop = terminalEl.scrollHeight;
     }
@@ -213,8 +341,14 @@
         userData = await fetchJsonCached("gh_user", `https://api.github.com/users/${USERNAME}`);
         const rawRepos = await fetchJsonCached("gh_repos", `https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`);
         reposData = rawRepos.filter(r => !r.fork);
+        const stars = reposData.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+        document.getElementById("api-status").textContent = "API: ONLINE";
+        document.getElementById("api-status").className = "c-green";
+        document.getElementById("stat-repos").textContent = `REPOS: ${reposData.length}`;
+        document.getElementById("stat-stars").textContent = `STARS: ${stars}`;
       } catch (e) {
-        printLine("Warning: GitHub API rate limit reached or offline mode active.");
+        document.getElementById("api-status").textContent = "API: RATE LIMITED";
+        document.getElementById("api-status").className = "c-yellow";
       }
     }
 
@@ -233,9 +367,79 @@
       return treeCache[repo.name];
     }
 
+    function renderWinfetch() {
+      const stars = reposData.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+      const forks = reposData.reduce((s, r) => s + (r.forks_count || 0), 0);
+      const art = [
+        " ____   ___ _____ __  __ _____ ____  __  __",
+        "| __ ) / _ \\___  |  \\/  | ____|  _ \\ \\ \\/ /",
+        "|  _ \\| | | | / /| |\\/| |  _| | | | | \\  / ",
+        "| |_) | |_| |/ / | |  | | |___| |_| | /  \\ ",
+        "|____/ \\___//_/  |_|  |_|_____|____/ /_/\\_\\",
+        "                                           ",
+        "   [ COD MODDING // GSC // SERVERS ]       "
+      ];
+      const info = [
+        `<span class="c-blue bold">USER</span>    : <span class="c-green">desktop-bo7medx\\${USERNAME}</span>`,
+        `<span class="c-blue bold">ROLE</span>    : <span class="c-white">CoD Modder, Mapper &amp; Server Admin</span>`,
+        `<span class="c-blue bold">WORK</span>    : <span class="c-cyan">CoD Mods, Custom Maps &amp; Game Servers</span>`,
+        `<span class="c-blue bold">STACK</span>   : <span class="c-yellow">GSC, Python, Basic C++, CoD Radiant</span>`,
+        `<span class="c-blue bold">REPOS</span>   : <span class="c-white">${reposData.length} Public Repositories</span>`,
+        `<span class="c-blue bold">STATS</span>   : <span class="c-white">${stars} Stars  |  ${forks} Forks  |  ${userData ? userData.followers : 0} Followers</span>`,
+        `<span class="c-blue bold">SHELL</span>   : <span class="c-gray">Interactive Web CMD</span>`
+      ];
+
+      let out = "\n";
+      for (let i = 0; i < art.length; i++) {
+        const col = i < 5 ? "c-cyan" : "c-blue";
+        out += `<span class="${col}">${esc(art[i])}</span>   ${info[i] || ""}\n`;
+      }
+      printHtml(out);
+    }
+
+    function startMatrix() {
+      const canvas = document.getElementById("matrix-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.style.display = "block";
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*+-=<>";
+      const fontSize = 15;
+      const columns = Math.floor(canvas.width / fontSize);
+      const drops = Array(columns).fill(1);
+
+      matrixTimer = setInterval(() => {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#16c60c";
+        ctx.font = fontSize + "px Consolas, monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }, 35);
+
+      const stopMatrix = () => {
+        clearInterval(matrixTimer);
+        matrixTimer = null;
+        canvas.style.display = "none";
+        window.removeEventListener("keydown", stopMatrix);
+        canvas.removeEventListener("click", stopMatrix);
+        inputEl.focus();
+      };
+      window.addEventListener("keydown", stopMatrix);
+      canvas.addEventListener("click", stopMatrix);
+    }
+
     async function runCommand(raw) {
       const trimmed = raw.trim();
-      printLine(getPathString() + "> " + raw);
+      printHtml(`<span class="c-green bold">${esc(getPathString())}&gt;</span> <span class="c-white">${esc(raw)}</span>`);
       if (!trimmed) return;
 
       history.push(trimmed);
@@ -255,57 +459,87 @@
         return;
       }
 
+      if (cmd === "crt") {
+        winFrame.classList.toggle("crt");
+        printHtml(`<span class="c-cyan">CRT scanline filter: ${winFrame.classList.contains("crt") ? "ENABLED" : "DISABLED"}</span>`);
+        return;
+      }
+
+      if (cmd === "matrix") {
+        startMatrix();
+        return;
+      }
+
+      if (cmd === "history") {
+        history.forEach((h, i) => {
+          printHtml(`<span class="c-gray">${String(i + 1).padStart(3)}</span>  <span class="c-white">${esc(h)}</span>`);
+        });
+        return;
+      }
+
       if (cmd === "ver") {
-        printLine("\nMicrosoft Windows [Version 10.0.19045.5011]\n");
+        printHtml(`\n<span class="c-cyan">Microsoft Windows [Version 10.0.19045.5011]</span>\n`);
         return;
       }
 
       if (cmd === "echo") {
-        printLine(args.join(" "));
+        printText(args.join(" "));
         return;
       }
 
       if (cmd === "color") {
         const code = (args[0] || "07").toLowerCase();
         if (code.length === 2 && COLORS[code[0]] && COLORS[code[1]] && code[0] !== code[1]) {
-          document.body.style.backgroundColor = COLORS[code[0]];
-          document.body.style.color = COLORS[code[1]];
+          document.documentElement.style.setProperty("--bg", COLORS[code[0]]);
+          document.documentElement.style.setProperty("--fg", COLORS[code[1]]);
         } else {
-          printLine("Sets the default console foreground and background colors.\nUsage: COLOR [attr] (e.g. COLOR 0A, COLOR 0B, COLOR 07)");
+          printHtml(`<span class="c-yellow">Usage: COLOR [attr]</span> (e.g. <span class="c-green">color 0a</span>, <span class="c-cyan">color 0b</span>, <span class="c-red">color 0c</span>, <span class="c-white">color 07</span>)`);
         }
         return;
       }
 
       if (cmd === "help") {
-        printLine([
-          "Available Commands:",
-          "  CD [dir]       Changes the current directory (e.g. cd Projects, cd <repo>, cd ..).",
-          "  CLS            Clears the screen.",
-          "  COLOR [attr]   Changes terminal colors (e.g. color 0a, color 0b, color 07).",
-          "  DIR [/s /b]    Displays files and subdirectories in current location.",
-          "  ECHO [text]    Displays messages.",
-          "  EXIT           Returns to GitHub profile page.",
-          "  HELP           Provides Help information for Windows commands.",
-          "  LANGSTAT       Calculates language distribution across all repositories.",
-          "  NETSTAT        Displays active social and network endpoints.",
-          "  REG            Queries system registry environment keys.",
-          "  START [repo]   Opens a repository in a new browser tab.",
-          "  SYSTEMINFO     Displays live GitHub telemetry (followers, stars, repos).",
-          "  TASKLIST       Displays all public repositories as running processes.",
-          "  TYPE [file]    Displays the raw contents of a file inside a repository.",
-          "  VER            Displays the Windows version.",
-          "  WHOAMI         Displays user identity and core specialization."
-        ].join("\n"));
+        const cmds = [
+          ["winfetch", "Displays summary with ASCII banner and live GitHub telemetry."],
+          ["systeminfo", "Displays full GitHub account statistics (followers, stars, forks)."],
+          ["langstat", "Displays color-coded language usage across all repositories."],
+          ["tasklist", "Lists all public repositories formatted as running processes."],
+          ["dir [/s /b]", "Lists files and directories in current path."],
+          ["tree", "Renders an ASCII directory tree of current repository or projects."],
+          ["cd <path>", "Changes directory (e.g. cd Projects, cd BMX_Mod, cd ..)."],
+          ["type <file>", "Prints raw source code of a file inside a repository."],
+          ["findstr <q>", "Searches repositories by name, description, or language."],
+          ["ping <host>", "Measures real HTTP latency to GitHub endpoints."],
+          ["start <repo>", "Opens a repository page in a new browser tab."],
+          ["netstat", "Displays active social and communication endpoints."],
+          ["reg", "Queries registry keys for CoD modding skills and server setup."],
+          ["color <hex>", "Changes console background and foreground colors (e.g. color 0a)."],
+          ["crt", "Toggles retro CRT scanline overlay."],
+          ["matrix", "Launches full-screen Matrix digital rain (press any key to exit)."],
+          ["cls / exit", "Clears screen or returns to GitHub profile."]
+        ];
+        let out = `\n<span class="c-cyan bold">AVAILABLE COMMANDS (Click any command to run):</span>\n`;
+        for (const [c, desc] of cmds) {
+          const base = c.split(" ")[0];
+          out += `  <span class="cmd-chip" data-cmd="${base}">${esc(c.padEnd(14))}</span> <span class="c-gray">-</span> ${esc(desc)}\n`;
+        }
+        printHtml(out);
+        return;
+      }
+
+      if (cmd === "winfetch" || cmd === "neofetch") {
+        if (!userData) await loadTelemetry();
+        renderWinfetch();
         return;
       }
 
       if (cmd === "whoami") {
-        printLine([
-          "USER INFORMATION",
-          "----------------",
-          "User Name             Alias       Role",
-          "===================== =========== ========================================================",
-          "DESKTOP-BO7MEDX\\admin bo7medx     Software Developer | Reverse Engineer | CoD1 Modder"
+        printHtml([
+          `<span class="c-cyan bold">USER INFORMATION</span>`,
+          `<span class="c-gray">----------------</span>`,
+          `<span class="c-blue">User Name</span>             <span class="c-blue">Alias</span>       <span class="c-blue">Role</span>`,
+          `<span class="c-gray">===================== =========== ========================================================</span>`,
+          `<span class="c-white">DESKTOP-BO7MEDX\\admin</span> <span class="c-green">bo7medx</span>     <span class="c-cyan">CoD Modder, Mapper &amp; Server Admin</span>`
         ].join("\n"));
         return;
       }
@@ -314,16 +548,16 @@
         if (!userData) await loadTelemetry();
         const stars = reposData.reduce((s, r) => s + (r.stargazers_count || 0), 0);
         const forks = reposData.reduce((s, r) => s + (r.forks_count || 0), 0);
-        printLine([
-          "Host Name:                 GITHUB-CLOUD",
-          "OS Name:                   Microsoft Windows 10 Pro [Interactive Shell]",
-          `Account Handle:            @${USERNAME}`,
-          `Followers:                 ${userData ? userData.followers : 0}`,
-          `Following:                 ${userData ? userData.following : 0}`,
-          `Public Repositories:       ${reposData.length}`,
-          `Total Stars Earned:        ${stars}`,
-          `Total Forks:               ${forks}`,
-          `Account Created:           ${userData ? userData.created_at.slice(0, 10) : "Unknown"}`
+        printHtml([
+          `<span class="c-cyan">Host Name:</span>                 <span class="c-white">GITHUB-CLOUD</span>`,
+          `<span class="c-cyan">OS Name:</span>                   <span class="c-white">Microsoft Windows 10 Pro [Interactive Shell]</span>`,
+          `<span class="c-cyan">Account Handle:</span>            <span class="c-green">@${USERNAME}</span>`,
+          `<span class="c-cyan">Followers:</span>                 <span class="c-white">${userData ? userData.followers : 0}</span>`,
+          `<span class="c-cyan">Following:</span>                 <span class="c-white">${userData ? userData.following : 0}</span>`,
+          `<span class="c-cyan">Public Repositories:</span>       <span class="c-white">${reposData.length}</span>`,
+          `<span class="c-cyan">Total Stars Earned:</span>        <span class="c-yellow">${stars}</span>`,
+          `<span class="c-cyan">Total Forks:</span>               <span class="c-white">${forks}</span>`,
+          `<span class="c-cyan">Account Created:</span>           <span class="c-gray">${userData ? userData.created_at.slice(0, 10) : "Unknown"}</span>`
         ].join("\n"));
         return;
       }
@@ -339,27 +573,25 @@
           }
         }
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-        const out = [
-          "LANGUAGE             SHARE    GRAPH",
-          "==================== ======== ================================"
-        ];
-        for (const [lang, val] of sorted) {
+        const palette = ["c-blue", "c-cyan", "c-green", "c-yellow", "c-purple", "c-red"];
+        let out = `<span class="c-cyan bold">LANGUAGE             SHARE    GRAPH</span>\n`;
+        out += `<span class="c-gray">==================== ======== ================================</span>\n`;
+        sorted.forEach(([lang, val], idx) => {
           const pct = (val / (total || 1)) * 100;
           const filled = Math.round((pct / 100) * 30);
           const bar = "#".repeat(filled) + ".".repeat(30 - filled);
-          out.push(`${lang.padEnd(20)} ${(pct.toFixed(1) + "%").padEnd(8)} [${bar}]`);
-        }
-        printLine(out.join("\n"));
+          const col = palette[idx % palette.length];
+          out += `<span class="${col}">${esc(lang.padEnd(20))}</span> <span class="c-white">${(pct.toFixed(1) + "%").padEnd(8)}</span> [<span class="${col}">${bar}</span>]\n`;
+        });
+        printHtml(out);
         return;
       }
 
       if (cmd === "tasklist") {
         if (!reposData.length) await loadTelemetry();
         const sorted = [...reposData].sort((a, b) => (b.stargazers_count - a.stargazers_count));
-        const out = [
-          "Image Name                     PID Language        Stars   Size (KB) Updated",
-          "========================= ======== =============== ===== =========== ============"
-        ];
+        let out = `<span class="c-cyan bold">Image Name                     PID Language        Stars   Size (KB) Updated</span>\n`;
+        out += `<span class="c-gray">========================= ======== =============== ===== =========== ============</span>\n`;
         sorted.forEach((r, i) => {
           const name = (r.name + ".exe").slice(0, 25).padEnd(25);
           const pid = String(1000 + i * 4).padStart(8);
@@ -367,25 +599,58 @@
           const stars = String(r.stargazers_count || 0).padStart(5);
           const size = String(r.size || 0).padStart(11);
           const upd = (r.pushed_at || "").slice(0, 10);
-          out.push(`${name} ${pid} ${lang} ${stars} ${size} ${upd}`);
+          out += `<span class="c-white">${esc(name)}</span> <span class="c-gray">${pid}</span> <span class="c-cyan">${esc(lang)}</span> <span class="c-yellow">${stars}</span> ${size} <span class="c-gray">${upd}</span>\n`;
         });
-        printLine(out.join("\n"));
+        printHtml(out);
+        return;
+      }
+
+      if (cmd === "findstr") {
+        const query = args.join(" ").toLowerCase();
+        if (!query) {
+          printHtml(`<span class="c-yellow">Usage: FINDSTR &lt;keyword&gt;</span>`);
+          return;
+        }
+        if (!reposData.length) await loadTelemetry();
+        const matches = reposData.filter(r =>
+          r.name.toLowerCase().includes(query) ||
+          (r.description && r.description.toLowerCase().includes(query)) ||
+          (r.language && r.language.toLowerCase().includes(query))
+        );
+        if (!matches.length) {
+          printHtml(`<span class="c-red">No repositories matched '${esc(query)}'.</span>`);
+          return;
+        }
+        for (const r of matches) {
+          printHtml(`<span class="c-green">${esc(r.name)}</span> <span class="c-cyan">[${esc(r.language || "Mixed")}]</span> - <span class="c-gray">${esc(r.description || "No description")}</span>`);
+        }
+        return;
+      }
+
+      if (cmd === "ping") {
+        const target = args[0] || "api.github.com";
+        printText(`\nPinging ${target} with 32 bytes of data:`);
+        for (let i = 0; i < 4; i++) {
+          const t0 = performance.now();
+          try {
+            await fetch(`https://api.github.com/zen`, { cache: "no-store" });
+          } catch (e) {}
+          const ms = Math.max(1, Math.round(performance.now() - t0));
+          printHtml(`Reply from <span class="c-cyan">${esc(target)}</span>: bytes=32 time=<span class="c-green">${ms}ms</span> TTL=118`);
+        }
+        printText("");
         return;
       }
 
       if (cmd === "reg") {
-        printLine([
-          "HKEY_LOCAL_MACHINE\\SOFTWARE\\BO7MEDX\\Languages",
-          "    Systems         REG_MULTI_SZ    C\\0C++\\0x86 Assembly\\0x64 Assembly",
-          "    Scripting       REG_MULTI_SZ    Python\\0GSC\\0Node.js\\0PHP\\0PowerShell\\0Bash",
-          "",
-          "HKEY_LOCAL_MACHINE\\SOFTWARE\\BO7MEDX\\ReverseEngineering",
-          "    Debuggers       REG_MULTI_SZ    x64dbg\\0Ghidra\\0IDA\\0Resource Hacker",
-          "    Focus           REG_SZ          Binary Protection / Native Hooks / Memory Patching",
-          "",
-          "HKEY_LOCAL_MACHINE\\SOFTWARE\\BO7MEDX\\Environment",
-          "    Desktop         REG_SZ          Windows 10 / Arch Linux (KDE Plasma)",
-          "    Server          REG_SZ          Ubuntu LTS / systemd / Nginx"
+        printHtml([
+          `<span class="c-cyan bold">HKEY_LOCAL_MACHINE\\SOFTWARE\\BO7MEDX\\CoDModding</span>`,
+          `    <span class="c-white">Scripting</span>       <span class="c-gray">REG_MULTI_SZ</span>    <span class="c-green">GSC\\0Python\\0C++ (Basics)</span>`,
+          `    <span class="c-white">Mapping</span>         <span class="c-gray">REG_MULTI_SZ</span>    <span class="c-yellow">CoD Radiant\\0Custom MP Maps\\0Soundaliases</span>`,
+          ``,
+          `<span class="c-cyan bold">HKEY_LOCAL_MACHINE\\SOFTWARE\\BO7MEDX\\GameServers</span>`,
+          `    <span class="c-white">Role</span>            <span class="c-gray">REG_SZ</span>          <span class="c-green">Server Creator &amp; Administrator</span>`,
+          `    <span class="c-white">Stack</span>           <span class="c-gray">REG_SZ</span>          <span class="c-green">Call of Duty Dedicated Servers / CoDExtended</span>`
         ].join("\n"));
         return;
       }
@@ -399,10 +664,9 @@
           ["TCP", "facebook.com", "bo7medx", "https://facebook.com/bo7medx"],
           ["TCP", "github.com", "bo7med-x", "https://github.com/bo7med-x"]
         ];
-        printLine("Proto  Foreign Address        Handle         State", false);
+        printHtml(`<span class="c-cyan bold">Proto  Foreign Address        Handle         State</span>`);
         for (const [proto, host, handle, url] of links) {
-          const line = `${proto.padEnd(6)} ${host.padEnd(22)} ${handle.padEnd(14)} <a class="term-link" href="${url}" target="_blank">ESTABLISHED</a>`;
-          printLine(line, true);
+          printHtml(`<span class="c-gray">${proto.padEnd(6)}</span> <span class="c-white">${host.padEnd(22)}</span> <span class="c-yellow">${handle.padEnd(14)}</span> <a class="term-link" href="${url}" target="_blank">ESTABLISHED</a>`);
         }
         return;
       }
@@ -410,46 +674,81 @@
       if (cmd === "start") {
         const target = args[0];
         if (!target) {
-          printLine("Usage: start <repository_name>");
+          printHtml(`<span class="c-yellow">Usage: start &lt;repository_name&gt;</span>`);
           return;
         }
         const repo = reposData.find(r => r.name.toLowerCase() === target.toLowerCase());
         if (repo) {
           window.open(repo.html_url, "_blank");
-          printLine(`Launching ${repo.html_url} ...`);
+          printHtml(`<span class="c-green">Launching ${esc(repo.html_url)} ...</span>`);
         } else {
-          printLine(`Windows cannot find '${target}'.`);
+          printHtml(`<span class="c-red">Windows cannot find '${esc(target)}'.</span>`);
         }
         return;
       }
 
       if (cmd === "cd") {
-        const target = args.join(" ");
-        if (!target || target === ".") return;
-        if (target === "\\") {
+        const rawTarget = args.join(" ").replace(/\//g, "\\");
+        if (!rawTarget || rawTarget === ".") return;
+        if (rawTarget === "\\") {
           cwd = ["C:"];
           updatePrompt();
           return;
         }
-        if (target === "..") {
+        if (rawTarget === "~") {
+          cwd = ["C:", "Users", "BO7MEDX"];
+          updatePrompt();
+          return;
+        }
+        if (rawTarget === "..") {
           if (cwd.length > 1) cwd.pop();
           updatePrompt();
           return;
         }
-        if (target.toLowerCase() === "projects" && cwd.length === 3) {
-          cwd.push("Projects");
-          updatePrompt();
-          return;
-        }
-        if (cwd.length === 4 && cwd[3].toLowerCase() === "projects") {
-          const repo = reposData.find(r => r.name.toLowerCase() === target.toLowerCase());
-          if (repo) {
-            cwd.push(repo.name);
-            updatePrompt();
+        const segments = rawTarget.split("\\").filter(Boolean);
+        let tempCwd = [...cwd];
+        for (const seg of segments) {
+          if (seg === "..") {
+            if (tempCwd.length > 1) tempCwd.pop();
+          } else if (tempCwd.length === 3 && seg.toLowerCase() === "projects") {
+            tempCwd.push("Projects");
+          } else if (tempCwd.length === 4 && tempCwd[3].toLowerCase() === "projects") {
+            const repo = reposData.find(r => r.name.toLowerCase() === seg.toLowerCase());
+            if (!repo) {
+              printHtml(`<span class="c-red">The system cannot find the path specified.</span>`);
+              return;
+            }
+            tempCwd.push(repo.name);
+          } else {
+            printHtml(`<span class="c-red">The system cannot find the path specified.</span>`);
             return;
           }
         }
-        printLine("The system cannot find the path specified.");
+        cwd = tempCwd;
+        updatePrompt();
+        return;
+      }
+
+      if (cmd === "tree") {
+        if (!reposData.length) await loadTelemetry();
+        if (cwd.length === 5 && cwd[3].toLowerCase() === "projects") {
+          const repoName = cwd[4];
+          const tree = await getRepoTree(repoName);
+          let out = `<span class="c-cyan">C:\\USERS\\BO7MEDX\\PROJECTS\\${esc(repoName.toUpperCase())}</span>\n`;
+          const files = tree.filter(t => t.type === "blob").slice(0, 40);
+          files.forEach((f, idx) => {
+            const branch = idx === files.length - 1 ? "\\---" : "+---";
+            out += `<span class="c-gray">${branch}</span><span class="c-white">${esc(f.path)}</span>\n`;
+          });
+          printHtml(out);
+          return;
+        }
+        let out = `<span class="c-cyan">C:\\USERS\\BO7MEDX\\PROJECTS</span>\n`;
+        reposData.forEach((r, idx) => {
+          const branch = idx === reposData.length - 1 ? "\\---" : "+---";
+          out += `<span class="c-gray">${branch}</span><span class="c-yellow">${esc(r.name)}</span> <span class="c-gray">[${esc(r.language || "Mixed")}]</span>\n`;
+        });
+        printHtml(out);
         return;
       }
 
@@ -460,24 +759,23 @@
 
         if (cwd.length === 3) {
           if (recursiveBare) {
-            printLine("Fetching recursive directory index...");
             for (const r of reposData.slice(0, 12)) {
               try {
                 const tree = await getRepoTree(r.name);
                 for (const item of tree.filter(t => t.type === "blob").slice(0, 20)) {
-                  printLine(`C:\\Users\\BO7MEDX\\Projects\\${r.name}\\${item.path.replace(/\//g, "\\")}`);
+                  printText(`C:\\Users\\BO7MEDX\\Projects\\${r.name}\\${item.path.replace(/\//g, "\\")}`);
                 }
               } catch (e) {}
             }
             return;
           }
-          printLine([
-            " Directory of C:\\Users\\BO7MEDX",
-            "",
-            "2026-11-16  03:00 AM    <DIR>          .",
-            "2026-11-16  03:00 AM    <DIR>          ..",
-            "2026-11-16  03:00 AM    <DIR>          Projects",
-            "2026-11-16  03:00 AM               512 bio.txt"
+          printHtml([
+            ` Directory of <span class="c-cyan">C:\\Users\\BO7MEDX</span>`,
+            ``,
+            `<span class="c-gray">2026-11-16  03:00 AM</span>    <span class="c-blue">&lt;DIR&gt;</span>          <span class="c-white">.</span>`,
+            `<span class="c-gray">2026-11-16  03:00 AM</span>    <span class="c-blue">&lt;DIR&gt;</span>          <span class="c-white">..</span>`,
+            `<span class="c-gray">2026-11-16  03:00 AM</span>    <span class="c-blue">&lt;DIR&gt;</span>          <span class="c-yellow">Projects</span>`,
+            `<span class="c-gray">2026-11-16  03:00 AM</span>               512 <span class="c-green">bio.txt</span>`
           ].join("\n"));
           return;
         }
@@ -488,20 +786,19 @@
               try {
                 const tree = await getRepoTree(r.name);
                 for (const item of tree.filter(t => t.type === "blob").slice(0, 20)) {
-                  printLine(`C:\\Users\\BO7MEDX\\Projects\\${r.name}\\${item.path.replace(/\//g, "\\")}`);
+                  printText(`C:\\Users\\BO7MEDX\\Projects\\${r.name}\\${item.path.replace(/\//g, "\\")}`);
                 }
               } catch (e) {}
             }
             return;
           }
-          const out = [" Directory of C:\\Users\\BO7MEDX\\Projects", ""];
+          let out = ` Directory of <span class="c-cyan">C:\\Users\\BO7MEDX\\Projects</span>\n\n`;
           for (const r of reposData) {
             const dt = (r.pushed_at || "2026-01-01").slice(0, 10);
-            out.push(`${dt}  12:00 PM    <DIR>          ${r.name}`);
+            out += `<span class="c-gray">${dt}  12:00 PM</span>    <span class="c-blue">&lt;DIR&gt;</span>          <span class="c-yellow">${esc(r.name)}</span>\n`;
           }
-          out.push(`               0 File(s)              0 bytes`);
-          out.push(`              ${reposData.length} Dir(s)`);
-          printLine(out.join("\n"));
+          out += `<span class="c-gray">              ${reposData.length} Dir(s)</span>`;
+          printHtml(out);
           return;
         }
 
@@ -511,37 +808,37 @@
             const tree = await getRepoTree(repoName);
             if (recursiveBare) {
               for (const item of tree.filter(t => t.type === "blob")) {
-                printLine(`C:\\Users\\BO7MEDX\\Projects\\${repoName}\\${item.path.replace(/\//g, "\\")}`);
+                printText(`C:\\Users\\BO7MEDX\\Projects\\${repoName}\\${item.path.replace(/\//g, "\\")}`);
               }
               return;
             }
-            const out = [` Directory of C:\\Users\\BO7MEDX\\Projects\\${repoName}`, ""];
+            let out = ` Directory of <span class="c-cyan">C:\\Users\\BO7MEDX\\Projects\\${esc(repoName)}</span>\n\n`;
             for (const item of tree) {
               if (!item.path.includes("/")) {
                 if (item.type === "tree") {
-                  out.push(`2026-11-16  12:00 PM    <DIR>          ${item.path}`);
+                  out += `<span class="c-gray">2026-11-16  12:00 PM</span>    <span class="c-blue">&lt;DIR&gt;</span>          <span class="c-yellow">${esc(item.path)}</span>\n`;
                 } else {
                   const sz = String(item.size || 0).padStart(14);
-                  out.push(`2026-11-16  12:00 PM ${sz} ${item.path}`);
+                  out += `<span class="c-gray">2026-11-16  12:00 PM</span> ${sz} <span class="c-white">${esc(item.path)}</span>\n`;
                 }
               }
             }
-            printLine(out.join("\n"));
+            printHtml(out);
           } catch (e) {
-            printLine("Error reading repository tree.");
+            printHtml(`<span class="c-red">Error reading repository tree.</span>`);
           }
           return;
         }
       }
 
-      if (cmd === "type") {
+      if (cmd === "type" || cmd === "cat") {
         const fileTarget = args.join(" ");
         if (!fileTarget) {
-          printLine("The syntax of the command is incorrect.");
+          printHtml(`<span class="c-red">The syntax of the command is incorrect.</span>`);
           return;
         }
         if (cwd.length === 3 && fileTarget.toLowerCase() === "bio.txt") {
-          printLine("Developer, reverse engineering enthusiast, and Call of Duty 1 modder.\nBuilding C/C++ server modules, Python utilities, GSC scripts, and custom MP maps.");
+          printHtml(`<span class="c-cyan">Call of Duty modder, map maker, and game server creator/admin.\nWorking with GSC scripting, Python tools, custom MP maps, and a bit of C++.</span>`);
           return;
         }
         if (cwd.length === 5 && cwd[3].toLowerCase() === "projects") {
@@ -552,25 +849,54 @@
             try {
               const res = await fetch(`https://raw.githubusercontent.com/${USERNAME}/${repo.name}/${branch}/${cleanPath}`);
               if (!res.ok) {
-                printLine("The system cannot find the file specified.");
+                printHtml(`<span class="c-red">The system cannot find the file specified.</span>`);
                 return;
               }
               const content = await res.text();
-              printLine(content.slice(0, 6000));
+              printText(content.slice(0, 7000));
             } catch (e) {
-              printLine("Access is denied.");
+              printHtml(`<span class="c-red">Access is denied.</span>`);
             }
             return;
           }
         }
-        printLine("The system cannot find the file specified.");
+        printHtml(`<span class="c-red">The system cannot find the file specified.</span>`);
         return;
       }
 
-      printLine(`'${parts[0]}' is not recognized as an internal or external command,\noperable program or batch file.`);
+      printHtml(`<span class="c-red">'${esc(parts[0])}' is not recognized as an internal or external command,\noperable program or batch file.</span>`);
     }
 
+    outputEl.addEventListener("click", async (e) => {
+      if (e.target.classList.contains("cmd-chip")) {
+        const c = e.target.getAttribute("data-cmd");
+        inputEl.value = "";
+        await runCommand(c);
+      }
+    });
+
     terminalEl.addEventListener("click", () => {
+      if (!window.getSelection().toString()) {
+        inputEl.focus();
+      }
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      outputEl.innerHTML = "";
+      inputEl.focus();
+    });
+
+    document.getElementById("btn-crt").addEventListener("click", () => {
+      winFrame.classList.toggle("crt");
+      inputEl.focus();
+    });
+
+    document.getElementById("btn-max").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
       inputEl.focus();
     });
 
@@ -610,16 +936,15 @@
         outputEl.innerHTML = "";
       } else if (e.ctrlKey && e.key.toLowerCase() === "c") {
         e.preventDefault();
-        printLine(getPathString() + "> " + inputEl.value + "^C");
+        printHtml(`<span class="c-green bold">${esc(getPathString())}&gt;</span> ${esc(inputEl.value)}<span class="c-red">^C</span>`);
         inputEl.value = "";
       }
     });
 
     (async () => {
-      printLine("Microsoft Windows [Version 10.0.19045.5011]");
-      printLine("(c) Microsoft Corporation. All rights reserved.\n");
-      printLine("Type 'help' to list available commands, 'dir /s /b' to scan files, or 'systeminfo' for live stats.\n");
       await loadTelemetry();
+      renderWinfetch();
+      printHtml(`Type <span class="cmd-chip" data-cmd="help">help</span> for commands, <span class="cmd-chip" data-cmd="tree">tree</span> to map projects, or <span class="cmd-chip" data-cmd="langstat">langstat</span> for language metrics.\n`);
       inputEl.focus();
     })();
   </script>
